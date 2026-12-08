@@ -14,7 +14,36 @@ Let's suppose we have a managed service in the cloud to provide a key value data
 - The key value service layer exposes database functions such as get, put, and delete.
 - The key value store is made up of storage nodes where the data is actually stored and replicated.
 
-![Three layers: web service, key value service, key value store](images/random-routing.png)
+```mermaid
+flowchart TB
+    LW["Web service"]:::layer
+    W1["Node 1"]
+    W2["Node 2"]
+    W3["Node 3"]
+    W4["Node 4"]
+    LS["Key value service"]:::layer
+    S1["Node 1"]
+    S2["Node 2"]
+    S3["Node 3"]
+    S4["Node 4"]
+    LD["Key value store"]:::layer
+    D1["Node 1"]
+    D2["Node 2"]
+    D3["Node 3"]
+    D4["Node 4"]
+    LW ~~~ LS ~~~ LD
+    W1 -->|K1| S2
+    W3 -->|K1| S4
+    W2 -->|K2| S1
+    W4 -->|K3| S3
+    S2 -->|K1| D3
+    S4 -->|K1| D3
+    S1 -->|K2| D2
+    S3 -->|K3| D4
+    S1 ~~~ D1
+    classDef layer fill:none,stroke:none,font-weight:bold
+    linkStyle 2,3,6,7 stroke:#2b6fd6,stroke-width:3px
+```
 
 We begin with the state of the system in which no caching is applied. A request for getting a value for a key comes in, and a random node in the web service layer accepts it. The node in the web service layer forwards the request to a node in the key value service, chosen fairly at random. The key value service, upon receiving the request, would determine the right partition for the key and the node in the key value store keeping that partition, and then forward the request to get the value.
 
@@ -30,7 +59,45 @@ Let's recap what is happening. The cache hit rate is degrading because the high 
 
 A hash table is a data structure that is initialized with a fixed set of buckets, each of which is a linked list to store the key value pairs. Different keys could hash to the same bucket, at which point the linked list attached to that bucket is traversed to access the element with the given input key. The amortized time complexity is O(1) for this data structure, with a worst-case time of O(n). Imagine each of the nodes in the cluster of the key value service is a bucket, and the request to access an element is routed to a node based on the hash value of the key in the input. The cache installed locally in the node would return the stored value.
 
-![Requests for the same key routed deterministically to one key value service node](images/deterministic-routing.png)
+```mermaid
+flowchart TB
+    LR0["Incoming requests"]:::layer
+    R1(("K1"))
+    R2(("K2"))
+    R3(("K1"))
+    R4(("K3"))
+    LW["Web service"]:::layer
+    W1["Node 1"]
+    W2["Node 2"]
+    W3["Node 3"]
+    W4["Node 4"]
+    LS["Key value service"]:::layer
+    S1["Node 1"]
+    S2["Node 2"]
+    S3["Node 3"]
+    S4["Node 4"]
+    LD["Key value store"]:::layer
+    D1["Node 1"]
+    D2["Node 2"]
+    D3["Node 3"]
+    D4["Node 4"]
+    LR0 ~~~ LW ~~~ LS ~~~ LD
+    R1 --> W1
+    R2 --> W2
+    R3 --> W3
+    R4 --> W4
+    W1 -->|K1| S2
+    W3 -->|K1| S2
+    W2 -->|K2| S1
+    W4 -->|K3| S3
+    S2 -->|K1| D3
+    S1 -->|K2| D2
+    S3 -->|K3| D4
+    W4 ~~~ S4
+    S1 ~~~ D1
+    classDef layer fill:none,stroke:none,font-weight:bold
+    linkStyle 3,5,7,8,11 stroke:#2b6fd6,stroke-width:3px
+```
 
 In a hash table data structure, a request is routed to a bucket using the following formula.
 
