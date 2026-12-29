@@ -12,7 +12,7 @@
 
 ### Consensus
 
-- [Deconstruction of the Paxos consensus-building algorithm](distributed-systems/consensus/deconstruction-of-the-paxos-consensus-building-algorithm.md) · [Read on Medium](https://akshatsp.medium.com/deconstruction-of-the-paxos-consensus-building-algorithm-650727ddf0ed)
+- [Deconstruction of the Paxos consensus-building algorithm](distributed-systems/consensus/deconstruction-of-the-paxos-consensus-building-algorithm.md) · [Read on Medium](https://akshatsp.medium.com/deconstruction-of-the-paxos-consensus-building-algorithm-650727ddf0ed) · [Read on Substack](https://akshatsapra.substack.com/p/deconstruction-of-the-paxos-consensus)
 
 ## License
 
