@@ -10,6 +10,10 @@
 
 - [Distributed caching technique: Deterministic distribution of requests](distributed-systems/caching/distributed-caching-technique-deterministic-distribution-of-requests.md)
 
+### Consensus
+
+- [Deconstruction of the Paxos consensus-building algorithm](distributed-systems/consensus/deconstruction-of-the-paxos-consensus-building-algorithm.md)
+
 ## License
 
 The posts in this repository are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [LICENSE](LICENSE) for the full text.
